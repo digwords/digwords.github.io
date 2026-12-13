@@ -33,3 +33,6 @@ build/
 .upm
 .config
 replit.nix
+
+# Генерируется из Google-таблицы при сборке
+client/public/terms.json

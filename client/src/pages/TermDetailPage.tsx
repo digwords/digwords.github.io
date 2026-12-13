@@ -12,17 +12,10 @@ export default function TermDetailPage() {
   const { theme, toggleTheme } = useTheme();
   const termId = params.id;
 
-  const { data: term, isLoading } = useQuery<Term>({
-    queryKey: ["/api/terms", termId],
-    queryFn: async () => {
-      const response = await fetch(`/api/terms/${termId}`);
-      if (!response.ok) {
-        throw new Error("Failed to fetch term");
-      }
-      return response.json();
-    },
-    enabled: !!termId,
+  const { data: terms = [], isLoading } = useQuery<Term[]>({
+    queryKey: ["/api/terms"],
   });
+  const term = terms.find((t) => t.id === termId);
 
   return (
     <motion.div

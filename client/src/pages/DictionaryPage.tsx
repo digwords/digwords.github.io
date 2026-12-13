@@ -26,7 +26,9 @@ export default function DictionaryPage() {
 
   // Parse URL parameters to set initial section filter and search query
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
+    // При hash-роутинге параметры живут внутри #/dictionary?section=...
+    const hashQuery = window.location.hash.split("?")[1] ?? "";
+    const params = new URLSearchParams(hashQuery || window.location.search);
     const sectionParam = params.get('section');
     const searchParam = params.get('q');
     
